@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALNOOR — Premium Lifestyle Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E9C8;
+    --dark: #1A1209;
+    --dark-mid: #2E2010;
+    --warm-brown: #5C3D1E;
+    --cream: #F8F3EA;
+    --cream-dark: #EDE4D2;
+    --white: #FDFAF5;
+    --text-dark: #1A1209;
+    --text-mid: #5C4A2A;
+    --text-light: #9A8060;
+    --red-accent: #C0392B;
+    --green-accent: #2E7D52;
+    --nav-h: 72px;
+    --shadow-gold: 0 4px 32px rgba(201,168,76,0.18);
+    --shadow-dark: 0 8px 40px rgba(26,18,9,0.14);
+    --transition: all 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announcement-bar {
+    background: var(--dark);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 10px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    font-weight: 300;
+  }
+  .announcement-bar span { color: var(--gold); font-weight: 500; }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(253, 250, 245, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(26,18,9,0.07);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-mid);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 3px;
+    transition: color 0.25s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .nav-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-mid);
+    font-size: 1.1rem;
+    padding: 6px;
+    transition: color 0.25s;
+    position: relative;
+  }
+  .nav-icon-btn:hover { color: var(--gold); }
+  .cart-badge {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 15px; height: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: calc(100vh - var(--nav-h) - 40px);
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(248, 243, 234, 0.65);
+    max-width: 380px;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-gold:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+  }
+
+  .btn-outline-light {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(248,243,234,0.35);
+    padding: 15px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .btn-outline-light:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201, 168, 76, 0.2);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .hero-stat-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(248,243,234,0.45);
+    margin-top: 2px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+    gap: 4px;
+  }
+  .hero-img-cell {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-cell .placeholder-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-img-cell.main {
+    grid-row: 1 / 3;
+  }
+
+  .placeholder-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+  .ph-dates { background: linear-gradient(135deg, #3D2B1F 0%, #7A4E2D 100%); }
+  .ph-perfume { background: linear-gradient(135deg, #1A0A2E 0%, #4A2060 100%); }
+  .ph-nuts { background: linear-gradient(135deg, #2A1F0A 0%, #6B4E1A 100%); }
+  .ph-cosmetics { background: linear-gradient(135deg, #2D1A1A 0%, #7A3A4A 100%); }
+  .ph-leather { background: linear-gradient(135deg, #1A1510 0%, #4A3520 100%); }
+  .ph-handbag { background: linear-gradient(135deg, #0A1A15 0%, #1A4A35 100%); }
+  .ph-soap { background: linear-gradient(135deg, #1A2A30 0%, #3A5A6A 100%); }
+  .ph-hair { background: linear-gradient(135deg, #1E1A30 0%, #4A3A7A 100%); }
+
+  /* ── DECORATIVE DIVIDER ── */
+  .divider-ornament {
+    text-align: center;
+    padding: 20px;
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: 0.5em;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    display: inline-block;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-pale), var(--gold));
+    vertical-align: middle;
+    margin: 0 16px;
+  }
+  .divider-ornament::after {
+    background: linear-gradient(to left, transparent, var(--gold-pale), var(--gold));
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-section {
+    padding: 80px 60px;
+    background: var(--cream);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+  }
+  .cat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-dark); }
+
+  .cat-card.large { grid-column: span 2; min-height: 340px; }
+  .cat-card.tall { grid-row: span 2; }
+  .cat-card.normal { min-height: 200px; }
+
+  .cat-img {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+    position: relative;
+  }
+  .cat-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,18,9,0.75) 0%, transparent 60%);
+  }
+  .cat-info { position: relative; z-index: 2; color: white; }
+  .cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .cat-count {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .cat-arrow {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    transition: var(--transition);
+    font-size: 0.9rem;
+  }
+  .cat-card:hover .cat-arrow {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  /* Specific category colors */
+  .ph-dates-cat { background: linear-gradient(150deg, #5C3D1E 0%, #3D2B1F 50%, #1A0D06 100%); }
+  .ph-nuts-cat { background: linear-gradient(150deg, #7A5A1A 0%, #4A3A0A 60%, #2A2000 100%); }
+  .ph-perfume-cat { background: linear-gradient(150deg, #6A2A7A 0%, #3A1050 60%, #1A0028 100%); }
+  .ph-mc-cat { background: linear-gradient(150deg, #2A4A6A 0%, #1A2A4A 60%, #080F20 100%); }
+  .ph-wc-cat { background: linear-gradient(150deg, #7A2A4A 0%, #4A1A2E 60%, #200010 100%); }
+  .ph-hb-cat { background: linear-gradient(150deg, #3A5A3A 0%, #1E3A1E 60%, #081408 100%); }
+  .ph-lp-cat { background: linear-gradient(150deg, #5A3A1A 0%, #3A200A 60%, #1A0800 100%); }
+  .ph-soap-cat { background: linear-gradient(150deg, #2A4A5A 0%, #1A2E3A 60%, #080F14 100%); }
+  .ph-hc-cat { background: linear-gradient(150deg, #4A3A6A 0%, #2A1E4A 60%, #100820 100%); }
+
+  /* ── PROMO BANNER ── */
+  .promo-banner {
+    background: var(--dark);
+    padding: 70px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .promo-banner::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+
+  .promo-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 6px 14px;
+    margin-bottom: 20px;
+  }
+  .promo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .promo-title em { color: var(--gold-light); font-style: italic; }
+  .promo-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: rgba(248,243,234,0.6);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .promo-countdown {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .countdown-box {
+    text-align: center;
+    background: rgba(201, 168, 76, 0.1);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    padding: 12px 18px;
+    min-width: 60px;
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .countdown-unit {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(248,243,234,0.4);
+  }
+
+  .promo-visual {
+    position: relative;
+    height: 320px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .promo-discount-badge {
+    position: absolute;
+    top: 24px; right: 24px;
+    width: 90px; height: 90px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+  }
+  .discount-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .discount-off {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  /* ── FEATURED PRODUCTS ── */
+  .featured-section {
+    padding: 80px 60px;
+    background: var(--white);
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-dark);
+  }
+
+  .product-img-wrap {
+    position: relative;
+    padding-top: 120%;
+    overflow: hidden;
+  }
+  .product-img {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .product-img { transform: scale(1.06); }
+
+  .product-badges {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .badge {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .badge-new { background: var(--dark); color: var(--gold); }
+  .badge-sale { background: var(--red-accent); color: white; }
+  .badge-best { background: var(--gold); color: var(--dark); }
+
+  .product-actions {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: var(--transition);
+  }
+  .product-card:hover .product-actions {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .action-btn {
+    width: 36px; height: 36px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    transition: var(--transition);
+  }
+  .action-btn:hover { background: var(--gold); color: white; }
+
+  .product-info {
+    padding: 18px 20px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-category {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .product-stars {
+    display: flex;
+    gap: 2px;
+    color: var(--gold);
+    font-size: 0.7rem;
+    margin-bottom: 12px;
+  }
+  .product-stars .review-count {
+    color: var(--text-light);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    margin-left: 6px;
+  }
+  .product-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: auto;
+    margin-bottom: 14px;
+  }
+  .price-current {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .price-old {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    text-decoration: line-through;
+  }
+
+  .btn-add-cart {
+    background: var(--dark);
+    color: var(--cream);
+    border: none;
+    padding: 12px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-add-cart:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ── BEST SELLERS MARQUEE ── */
+  .marquee-section {
+    background: var(--dark);
+    padding: 20px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 24s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(248,243,234,0.5);
+    flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--gold); font-size: 1.2rem; }
+
+  /* ── FEATURES STRIP ── */
+  .features-strip {
+    background: var(--cream-dark);
+    padding: 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  }
+  .feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .feature-icon {
+    width: 52px; height: 52px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+  .feature-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+  }
+  .feature-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--text-light);
+  }
+
+  /* ── BESTSELLERS ROW ── */
+  .bestsellers-section {
+    padding: 80px 60px;
+    background: var(--cream);
+  }
+  .bestsellers-row {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .bs-sidebar {
+    position: sticky;
+    top: calc(var(--nav-h) + 20px);
+  }
+  .bs-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .bs-title em { color: var(--gold); font-style: italic; }
+  .bs-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .bs-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .filter-tab {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid var(--cream-dark);
+    background: white;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: var(--transition);
+    border-radius: 2px;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--dark);
+    color: var(--gold);
+    border-color: var(--dark);
+  }
+  .bs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    padding: 80px 60px;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials-section::before {
+    content: '"';
+    position: absolute;
+    top: -40px; left: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px 28px;
+    border-radius: 2px;
+  }
+  .testi-stars { color: var(--gold); margin-bottom: 16px; font-size: 0.85rem; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: rgba(248,243,234,0.8);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+  .testi-name {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+  }
+  .testi-loc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: rgba(248,243,234,0.45);
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    background: linear-gradient(135deg, var(--gold-pale) 0%, var(--cream-dark) 100%);
+    padding: 70px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-section::before,
+  .newsletter-section::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+  }
+  .newsletter-section::before {
+    width: 300px; height: 300px;
+    top: -80px; left: -80px;
+  }
+  .newsletter-section::after {
+    width: 200px; height: 200px;
+    bottom: -60px; right: -40px;
+  }
+  .newsletter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .newsletter-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--shadow-gold);
+  }
+  .newsletter-input {
+    flex: 1;
+    padding: 16px 24px;
+    border: 2px solid transparent;
+    border-right: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background: white;
+    outline: none;
+  }
+  .newsletter-input::placeholder { color: var(--text-light); }
+  .newsletter-btn {
+    background: var(--dark);
+    color: var(--gold);
+    border: none;
+    padding: 16px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .newsletter-btn:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 70px 60px 30px;
+    color: rgba(248,243,234,0.6);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.98rem;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 12px;
+  }
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(248,243,234,0.5);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+  .footer-col-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 22px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.98rem;
+    color: rgba(248,243,234,0.55);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-contact-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+  }
+  .footer-contact-item span:first-child { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: rgba(248,243,234,0.3);
+  }
+  .footer-payments {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .payment-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: rgba(248,243,234,0.45);
+    font-weight: 500;
+  }
+
+  /* ── PRODUCT PAGE PREVIEW ── */
+  .product-page-preview {
+    padding: 80px 60px;
+    background: var(--white);
+    border-top: 4px solid var(--gold);
+  }
+  .product-page-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .product-page-label::before, .product-page-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3));
+  }
+  .product-page-label::after {
+    background: linear-gradient(to left, transparent, rgba(201,168,76,0.3));
+  }
+  .product-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .product-images-panel {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+  }
+  .product-thumb-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .product-thumb {
+    width: 80px; height: 80px;
+    background: var(--cream-dark);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    color: var(--text-light);
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.1em;
+  }
+  .product-thumb.active { border-color: var(--gold); }
+  .product-main-img {
+    position: relative;
+    background: var(--cream);
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .product-detail-info {}
+  .product-breadcrumb {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .product-detail-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .product-detail-sku {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--text-light);
+    margin-bottom: 20px;
+  }
+  .product-detail-rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .product-detail-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .product-detail-price .was {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    text-decoration: line-through;
+    font-weight: 400;
+    margin-left: 12px;
+  }
+  .product-detail-price .save {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    background: var(--red-accent);
+    color: white;
+    padding: 3px 8px;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+  .product-divider { height: 1px; background: var(--cream-dark); margin: 24px 0; }
+  .option-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .option-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .option-chip {
+    padding: 8px 18px;
+    border: 1.5px solid var(--cream-dark);
+    background: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 2px;
+  }
+  .option-chip.active {
+    border-color: var(--dark);
+    background: var(--dark);
+    color: var(--gold);
+  }
+  .qty-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .qty-control {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .qty-btn {
+    width: 40px; height: 40px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .qty-btn:hover { background: var(--cream); }
+  .qty-num {
+    width: 44px;
+    text-align: center;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    border-left: 1.5px solid var(--cream-dark);
+    border-right: 1.5px solid var(--cream-dark);
+    padding: 8px;
+  }
+  .btn-add-cart-large {
+    flex: 1;
+    padding: 14px;
+    background: var(--dark);
+    color: var(--gold);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-add-cart-large:hover { background: var(--gold); color: var(--dark); }
+  .btn-wishlist-large {
+    width: 50px; height: 50px;
+    background: var(--cream);
+    border: 1.5px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+  .btn-wishlist-large:hover { border-color: var(--red-accent); color: var(--red-accent); }
+  .product-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+  }
+  .product-benefit-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--text-mid);
+  }
+  .product-benefit-item span:first-child { color: var(--green-accent); }
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 40px; }
+    .categories-grid { grid-template-columns: 1fr 1fr; }
+    .cat-card.large { grid-column: span 2; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .product-detail-grid { grid-template-columns: 1fr; }
+    .bestsellers-row { grid-template-columns: 1fr; }
+    .features-strip { grid-template-columns: repeat(2, 1fr); }
+    .promo-banner { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .cat-card.large { grid-column: span 1; }
+    .products-grid { grid-template-columns: 1fr; }
+    .features-strip { grid-template-columns: 1fr 1fr; padding: 30px 20px; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-btn { width: 100%; }
+    .promo-countdown { flex-wrap: wrap; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; }
+    section, .featured-section, .categories-section, .bestsellers-section,
+    .testimonials-section, .newsletter-section, footer, .product-page-preview {
+      padding-left: 20px; padding-right: 20px;
+    }
+  }
+
+  /* ── UTILITY ── */
+  .text-center { text-align: center; }
+  .mt-48 { margin-top: 48px; }
+  .flex-center { display: flex; justify-content: center; }
+  .page-label {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--gold-pale);
+    color: var(--warm-brown);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 60px;
+  }
+  .icon { display: inline-block; }
+
+  /* scroll animation hints */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  🌟 Free shipping on orders over <span>$75</span> &nbsp;|&nbsp; Use code <span>ALNOOR10</span> for 10% off your first order &nbsp;|&nbsp; Ramadan Special: Gift Sets Now Available
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">AL<span>NOOR</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#featured">New Arrivals</a></li>
+    <li><a href="#bestsellers">Best Sellers</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button class="nav-icon-btn" title="Search">🔍</button>
+    <button class="nav-icon-btn" title="Wishlist">🤍</button>
+    <button class="nav-icon-btn" title="Account">👤</button>
+    <button class="nav-icon-btn" title="Cart" style="position:relative;">
+      🛒 <span class="cart-badge">3</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Premium Lifestyle & Gifting</div>
+    <h1 class="hero-title">
+      Curated Luxury<br>for <em>Every Occasion</em>
+    </h1>
+    <p class="hero-sub">
+      From the finest Medjool dates to handcrafted leather goods — discover a world of premium products, thoughtfully sourced and beautifully presented.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#categories" class="btn-gold">Explore Collections →</a>
+      <a href="#featured" class="btn-outline-light">New Arrivals</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Premium Products</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12K+</div>
+        <div class="hero-stat-label">Happy Customers</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">9</div>
+        <div class="hero-stat-label">Curated Categories</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img-cell main">
+        <div class="placeholder-img ph-perfume">
+          <div style="text-align:center; padding:20px;">
+            <div style="font-size:3rem; margin-bottom:10px;">🌹</div>
+            <div>Premium Perfumes</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-img-cell">
+        <div class="placeholder-img ph-dates">
+          <div style="text-align:center; padding:14px;">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🌴</div>
+            <div>Finest Dates</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-img-cell">
+        <div class="placeholder-img ph-leather">
+          <div style="text-align:center; padding:14px;">
+            <div style="font-size:2.2rem; margin-bottom:8px;">👜</div>
+            <div>Leather Goods</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Premium Dates</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Artisan Nuts</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Luxury Perfumes</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Men's Cosmetics</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Women's Cosmetics</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Designer Handbags</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Leather Products</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Natural Soaps</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Hair Care</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Premium Dates</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Artisan Nuts</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Luxury Perfumes</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Men's Cosmetics</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Women's Cosmetics</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Designer Handbags</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Leather Products</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Natural Soaps</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Hair Care</div>
+  </div>
+</div>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="feature-item">
+    <div class="feature-icon">🚚</div>
+    <div class="feature-title">Free Shipping</div>
+    <div class="feature-desc">On all orders above $75 worldwide</div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">🔒</div>
+    <div class="feature-title">Secure Payment</div>
+    <div class="feature-desc">Cards, wallets & multiple currencies</div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">↩</div>
+    <div class="feature-title">Easy Returns</div>
+    <div class="feature-desc">30-day hassle-free return policy</div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">🎁</div>
+    <div class="feature-title">Gift Wrapping</div>
+    <div class="feature-desc">Complimentary luxury gift packaging</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="section-header">
+    <div class="section-eyebrow">Explore Our World</div>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+    <p class="section-sub">Nine curated collections, each a journey of discovery.</p>
+  </div>
+
+  <div class="categories-grid">
+    <!-- Row 1: Dates (large) + Perfumes (normal) -->
+    <div class="cat-card large">
+      <div class="cat-img ph-dates-cat" style="min-height:340px;">
+        <div style="font-size:3rem; position:absolute; top:30px; right:30px; z-index:3; opacity:0.4;">🌴</div>
+        <div class="cat-info">
+          <div class="cat-title">Premium Dates</div>
+          <div class="cat-count">24 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card normal">
+      <div class="cat-img ph-perfume-cat" style="min-height:340px;">
+        <div style="font-size:2rem; position:absolute; top:20px; right:20px; z-index:3; opacity:0.3;">🌹</div>
+        <div class="cat-info">
+          <div class="cat-title">Perfumes</div>
+          <div class="cat-count">38 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Nuts (normal) + Handbags (tall) + Womens Cosmetics (normal) -->
+    <div class="cat-card normal">
+      <div class="cat-img ph-nuts-cat" style="min-height:200px;">
+        <div style="font-size:2rem; position:absolute; top:15px; right:15px; z-index:3; opacity:0.3;">🥜</div>
+        <div class="cat-info">
+          <div class="cat-title">Nuts & Dried Fruits</div>
+          <div class="cat-count">19 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card tall">
+      <div class="cat-img ph-hb-cat" style="min-height:440px; height:100%;">
+        <div style="font-size:2.5rem; position:absolute; top:20px; right:20px; z-index:3; opacity:0.3;">👜</div>
+        <div class="cat-info">
+          <div class="cat-title">Handbags</div>
+          <div class="cat-count">31 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card normal">
+      <div class="cat-img ph-wc-cat" style="min-height:200px;">
+        <div style="font-size:2rem; position:absolute; top:15px; right:15px; z-index:3; opacity:0.3;">💄</div>
+        <div class="cat-info">
+          <div class="cat-title">Women's Cosmetics</div>
+          <div class="cat-count">52 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Men's Cosmetics + Leather + Soap + Hair -->
+    <div class="cat-card normal">
+      <div class="cat-img ph-mc-cat" style="min-height:200px;">
+        <div style="font-size:2rem; position:absolute; top:15px; right:15px; z-index:3; opacity:0.3;">🧴</div>
+        <div class="cat-info">
+          <div class="cat-title">Men's Cosmetics</div>
+          <div class="cat-count">28 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card normal">
+      <div class="cat-img ph-lp-cat" style="min-height:200px;">
+        <div style="font-size:2rem; position:absolute; top:15px; right:15px; z-index:3; opacity:0.3;">🧳</div>
+        <div class="cat-info">
+          <div class="cat-title">Leather Products</div>
+          <div class="cat-count">22 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card normal">
+      <div class="cat-img ph-soap-cat" style="min-height:200px;">
+        <div style="font-size:2rem; position:absolute; top:15px; right:15px; z-index:3; opacity:0.3;">🧼</div>
+        <div class="cat-info">
+          <div class="cat-title">Soaps</div>
+          <div class="cat-count">17 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card normal">
+      <div class="cat-img ph-hc-cat" style="min-height:200px;">
+        <div style="font-size:2rem; position:absolute; top:15px; right:15px; z-index:3; opacity:0.3;">💇</div>
+        <div class="cat-info">
+          <div class="cat-title">Hair Care</div>
+          <div class="cat-count">33 Products</div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner">
+  <div>
+    <div class="promo-tag">✦ Limited Time Offer</div>
+    <h2 class="promo-title">
+      Ramadan <em>Gift Sets</em><br>Now Available
+    </h2>
+    <p class="promo-desc">
+      Beautifully curated hampers combining our finest dates, premium nuts, and luxury fragrances. The perfect gift for every celebration.
+    </p>
+    <div class="promo-countdown">
+      <div class="countdown-box">
+        <span class="countdown-num">07</span>
+        <span class="countdown-unit">Days</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num">14</span>
+        <span class="countdown-unit">Hours</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num">33</span>
+        <span class="countdown-unit">Minutes</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num">09</span>
+        <span class="countdown-unit">Seconds</span>
+      </div>
+    </div>
+    <a href="#" class="btn-gold">Shop Gift Sets →</a>
+  </div>
+  <div class="promo-visual ph-dates-cat">
+    <div class="promo-discount-badge">
+      <div class="discount-pct">30%</div>
+      <div class="discount-off">OFF</div>
+    </div>
+    <div style="text-align:center; position:relative; z-index:2;">
+      <div style="font-size:5rem; margin-bottom:12px;">🎁</div>
+      <div style="font-family:'Playfair Display',serif; color:rgba(248,243,234,0.7); font-size:1.1rem; font-style:italic;">Luxury Gift Hampers</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<div class="featured-section" id="featured">
+  <div class="section-header">
+    <div class="section-eyebrow">Handpicked for You</div>
+    <h2 class="section-title">New <em>Arrivals</em></h2>
+    <p class="section-sub">Fresh additions to our curated collection, arriving weekly.</p>
+  </div>
+
+  <div class="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img ph-perfume" style="font-size:4rem;">🌹</div>
+        <div class="product-badges">
+          <span class="badge badge-new">New</span>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Wishlist">🤍</button>
+          <button class="action-btn" title="Quick View">👁</button>
+          <button class="action-btn" title="Compare">⚖</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Perfumes</div>
+        <div class="product-name">Oud Al Lail — Oriental Fragrance</div>
+        <div class="product-stars">★★★★★ <span class="review-count">(48)</span></div>
+        <div class="product-price-row">
+          <span class="price-current">$89.00</span>
+        </div>
+        <button class="btn-add-cart">🛒 Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img ph-dates" style="font-size:4rem;">🌴</div>
+        <div class="product-badges">
+          <span class="badge badge-sale">−25%</span>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Wishlist">🤍</button>
+          <button class="action-btn" title="Quick View">👁</button>
+          <button class="action-btn" title="Compare">⚖</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Dates</div>
+        <div class="product-name">Royal Medjool Dates — 1kg Gift Box</div>
+        <div class="product-stars">★★★★★ <span class="review-count">(127)</span></div>
+        <div class="product-price-row">
+          <span class="price-current">$32.00</span>
+          <span class="price-old">$42.00</span>
+        </div>
+        <button class="btn-add-cart">🛒 Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img ph-cosmetics" style="font-size:4rem;">💄</div>
+        <div class="product-badges">
+          <span class="badge badge-best">Best Seller</span>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Wishlist">🤍</button>
+          <button class="action-btn" title="Quick View">👁</button>
+          <button class="action-btn" title="Compare">⚖</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Women's Cosmetics</div>
+        <div class="product-name">Rose Glow Serum — 30ml Premium</div>
+        <div class="product-stars">★★★★☆ <span class="review-count">(89)</span></div>
+        <div class="product-price-row">
+          <span class="price-current">$54.00</span>
+          <span class="price-old">$70.00</span>
+        </div>
+        <button class="btn-add-cart">🛒 Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img ph-leather" style="font-size:4rem;">🧳</div>
+        <div class="product-badges">
+          <span class="badge badge-new">New</span>
+        </div>
+        <div class="product-actions">
+          <button class="action-btn" title="Wishlist">🤍</button>
+          <button class="action-btn" title="Quick View">👁</button>
+          <button class="action-btn" title="Compare">⚖</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Leather Products</div>
+        <div class="product-name">Gentleman's Full-Grain Wallet</div>
+        <div class="product-stars">★★★★★ <span class="review-count">(34)</span></div>
+        <div class="product-price-row">
+          <span class="price-current">$78.00</span>
+        </div>
+        <button class="btn-add-cart">🛒 Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-48">
+    <a href="#" class="btn-gold">View All Products →</a>
+  </div>
+</div>
+
+<!-- BEST SELLERS -->
+<section class="bestsellers-section" id="bestsellers">
+  <div class="bestsellers-row">
+    <div class="bs-sidebar">
+      <div class="section-eyebrow">Customer Favourites</div>
+      <h2 class="bs-title">Our <em>Best</em><br>Sellers</h2>
+      <p class="bs-desc">The products our customers keep coming back for — tried, trusted, and loved worldwide.</p>
+      <div class="bs-filter-tabs">
+        <button class="filter-tab active">All</button>
+        <button class="filter-tab">Dates</button>
+        <button class="filter-tab">Perfumes</button>
+        <button class="filter-tab">Cosmetics</button>
+        <button class="filter-tab">Leather</button>
+        <button class="filter-tab">Nuts</button>
+      </div>
+      <a href="#" class="btn-gold">Shop All Best Sellers →</a>
+    </div>
+
+    <div class="bs-grid">
+      <div class="product-card">
+        <div class="product-img-wrap" style="padding-top:100%;">
+          <div class="product-img ph-nuts" style="font-size:3.5rem;">🥜</div>
+          <div class="product-badges"><span class="badge badge-best">Best Seller</span></div>
+          <div class="product-actions">
+            <button class="action-btn">🤍</button>
+            <button class="action-btn">👁</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Nuts</div>
+          <div class="product-name">Luxury Mixed Nuts — 500g</div>
+          <div class="product-stars">★★★★★ <span class="review-count">(203)</span></div>
+          <div class="product-price-row"><span class="price-current">$28.00</span></div>
+          <button class="btn-add-cart">🛒 Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap" style="padding-top:100%;">
+          <div class="product-img ph-handbag" style="font-size:3.5rem;">👜</div>
+          <div class="product-badges"><span class="badge badge-new">New</span></div>
+          <div class="product-actions">
+            <button class="action-btn">🤍</button>
+            <button class="action-btn">👁</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Handbags</div>
+          <div class="product-name">Riviera Tote — Tan Leather</div>
+          <div class="product-stars">★★★★☆ <span class="review-count">(67)</span></div>
+          <div class="product-price-row"><span class="price-current">$145.00</span><span class="price-old">$185.00</span></div>
+          <button class="btn-add-cart">🛒 Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap" style="padding-top:100%;">
+          <div class="product-img ph-soap" style="font-size:3.5rem;">🧼</div>
+          <div class="product-badges"><span class="badge badge-best">Best Seller</span></div>
+          <div class="product-actions">
+            <button class="action-btn">🤍</button>
+            <button class="action-btn">👁</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Soap</div>
+          <div class="product-name">Argan & Rose Luxury Soap Bar</div>
+          <div class="product-stars">★★★★★ <span class="review-count">(156)</span></div>
+          <div class="product-price-row"><span class="price-current">$14.00</span></div>
+          <button class="btn-add-cart">🛒 Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap" style="padding-top:100%;">
+          <div class="product-img ph-hair" style="font-size:3.5rem;">💇</div>
+          <div class="product-badges"><span class="badge badge-sale">−20%</span></div>
+          <div class="product-actions">
+            <button class="action-btn">🤍</button>
+            <button class="action-btn">👁</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Hair Care</div>
+          <div class="product-name">Black Seed Hair Oil — 100ml</div>
+          <div class="product-stars">★★★★★ <span class="review-count">(98)</span></div>
+          <div class="product-price-row"><span class="price-current">$36.00</span><span class="price-old">$45.00</span></div>
+          <button class="btn-add-cart">🛒 Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header" style="position:relative;z-index:2;">
+    <div class="section-eyebrow" style="color:var(--gold);">What Our Customers Say</div>
+    <h2 class="section-title" style="color:var(--cream);">Trusted by <em>Thousands</em></h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Medjool dates arrived beautifully packaged. They were the freshest and most flavorful I've ever tasted. Already ordered a second box as gifts for family."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">F</div>
+        <div>
+          <div class="testi-name">Fatima Al-Hassan</div>
+          <div class="testi-loc">Dubai, UAE</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The leather wallet I bought for my husband exceeded our expectations. The craftsmanship is impeccable and it smells wonderful. Absolutely worth every penny."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sarah Mitchell</div>
+          <div class="testi-loc">London, UK</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I ordered the Oud Al Lail perfume on recommendation and I am completely in love. The longevity is incredible — still going strong after 12 hours. A masterpiece."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Ahmed Karim</div>
+          <div class="testi-loc">Riyadh, Saudi Arabia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="section-eyebrow">Stay Connected</div>
+  <h2 class="newsletter-title">Join the ALNOOR Family</h2>
+  <p class="newsletter-sub">Exclusive offers, new arrivals, and lifestyle inspiration — delivered to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Your email address...">
+    <button class="newsletter-btn">Subscribe →</button>
+  </div>
+</section>
+
+<!-- PRODUCT PAGE PREVIEW -->
+<section class="product-page-preview" id="product-preview">
+  <div class="product-page-label">✦ Product Page Design Preview ✦</div>
+
+  <div class="product-detail-grid">
+    <!-- Images -->
+    <div class="product-images-panel">
+      <div class="product-thumb-col">
+        <div class="product-thumb active">IMG 1</div>
+        <div class="product-thumb">IMG 2</div>
+        <div class="product-thumb">IMG 3</div>
+        <div class="product-thumb">IMG 4</div>
+      </div>
+      <div class="product-main-img ph-perfume">
+        <div style="text-align:center;">
+          <div style="font-size:7rem; line-height:1;">🌹</div>
+          <div style="font-family:'Jost',sans-serif; font-size:0.65rem; letter-spacing:0.15em; color:rgba(255,255,255,0.35); text-transform:uppercase; margin-top:12px;">Hover to Zoom</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-detail-info">
+      <div class="product-breadcrumb">
+        Home <span style="color:var(--gold);">›</span> Perfumes <span style="color:var(--gold);">›</span> Oud Al Lail
+      </div>
+      <h1 class="product-detail-name">Oud Al Lail<br>Oriental Fragrance</h1>
+      <div class="product-detail-sku">SKU: ALN-PRF-001 | Brand: ALNOOR Exclusive</div>
+
+      <div class="product-detail-rating">
+        <span style="color:var(--gold); font-size:0.9rem;">★★★★★</span>
+        <span style="font-family:'Jost',sans-serif; font-size:0.72rem; color:var(--text-light); letter-spacing:0.08em;">4.9 out of 5 · 48 reviews</span>
+        <span style="font-family:'Jost',sans-serif; font-size:0.7rem; color:var(--green-accent); margin-left:8px;">✓ In Stock</span>
+      </div>
+
+      <div class="product-detail-price">
+        $89.00
+        <span class="was">$110.00</span>
+        <span class="save">Save 19%</span>
+      </div>
+
+      <div class="product-divider"></div>
+
+      <div class="option-label">Size / Volume</div>
+      <div class="option-chips">
+        <div class="option-chip">30ml</div>
+        <div class="option-chip active">50ml</div>
+        <div class="option-chip">100ml</div>
+      </div>
+
+      <div class="option-label">Concentration</div>
+      <div class="option-chips">
+        <div class="option-chip active">Eau de Parfum</div>
+        <div class="option-chip">Parfum Extract</div>
+        <div class="option-chip">Eau de Toilette</div>
+      </div>
+
+      <div class="product-divider"></div>
+
+      <div class="qty-row">
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <div class="qty-num">1</div>
+          <button class="qty-btn">+</button>
+        </div>
+        <button class="btn-add-cart-large">🛒 Add to Cart</button>
+        <button class="btn-wishlist-large">🤍</button>
+      </div>
+
+      <a href="#" class="btn-gold" style="display:block; text-align:center; padding:16px;">Buy Now — Instant Checkout →</a>
+
+      <div class="product-benefits">
+        <div class="product-benefit-item"><span>✓</span> Free shipping on this order</div>
+        <div class="product-benefit-item"><span>✓</span> 30-day easy returns & exchanges</div>
+        <div class="product-benefit-item"><span>✓</span> Authentic — 100% genuine product</div>
+        <div class="product-benefit-item"><span>✓</span> Gift wrapping available at checkout</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">AL<span>NOOR</span></div>
+      <p class="footer-desc">
+        Bringing you the finest in dates, artisan nuts, luxury fragrances, and premium cosmetics — a curated world of quality and refinement, delivered to your door.
+      </p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" title="Instagram">📸</a>
+        <a class="social-btn" href="#" title="Facebook">👍</a>
+        <a class="social-btn" href="#" title="Twitter">🐦</a>
+        <a class="social-btn" href="#" title="Pinterest">📌</a>
+        <a class="social-btn" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Premium Dates</a></li>
+        <li><a href="#">Artisan Nuts</a></li>
+        <li><a href="#">Perfumes</a></li>
+        <li><a href="#">Men's Cosmetics</a></li>
+        <li><a href="#">Women's Cosmetics</a></li>
+        <li><a href="#">Handbags</a></li>
+        <li><a href="#">Leather Products</a></li>
+        <li><a href="#">Soaps</a></li>
+        <li><a href="#">Hair Care</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Information</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Blog & Lifestyle</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-contact-item">
+        <span>📍</span>
+        <span>123 Luxury Lane, Business Bay, Dubai, UAE</span>
+      </div>
+      <div class="footer-contact-item">
+        <span>📞</span>
+        <span>+971 4 123 4567</span>
+      </div>
+      <div class="footer-contact-item">
+        <span>✉</span>
+        <span>hello@alnoorstore.com</span>
+      </div>
+      <div class="footer-contact-item">
+        <span>🕐</span>
+        <span>Mon–Sat: 9AM–7PM<br>Sunday: 10AM–5PM</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 ALNOOR Premium Lifestyle Store. All Rights Reserved. Powered by Wix.</div>
+    <div class="footer-payments">
+      <span class="payment-chip">VISA</span>
+      <span class="payment-chip">Mastercard</span>
+      <span class="payment-chip">Apple Pay</span>
+      <span class="payment-chip">Google Pay</span>
+      <span class="payment-chip">PayPal</span>
+      <span class="payment-chip">Tabby</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Countdown Timer
+  function updateCountdown() {
+    const target = new Date();
+    target.setDate(target.getDate() + 7);
+    target.setHours(14, 33, 9);
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) return;
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    const boxes = document.querySelectorAll('.countdown-num');
+    if (boxes.length >= 4) {
+      boxes[0].textContent = String(days).padStart(2, '0');
+      boxes[1].textContent = String(hours).padStart(2, '0');
+      boxes[2].textContent = String(mins).padStart(2, '0');
+      boxes[3].textContent = String(secs).padStart(2, '0');
+    }
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Option chips
+  document.querySelectorAll('.option-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      const group = this.closest('.option-chips');
+      group.querySelectorAll('.option-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Qty control
+  document.querySelectorAll('.qty-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const numEl = this.closest('.qty-control').querySelector('.qty-num');
+      let val = parseInt(numEl.textContent);
+      if (this.textContent === '+') val = Math.min(val + 1, 99);
+      else val = Math.max(val - 1, 1);
+      numEl.textContent = val;
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Thumb selector
+  document.querySelectorAll('.product-thumb').forEach(t => {
+    t.addEventListener('click', function() {
+      document.querySelectorAll('.product-thumb').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Cart button interaction
+  document.querySelectorAll('.btn-add-cart, .btn-add-cart-large').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const orig = this.innerHTML;
+      this.innerHTML = '✓ Added!';
+      this.style.background = 'var(--green-accent)';
+      this.style.color = 'white';
+      setTimeout(() => {
+        this.innerHTML = orig;
+        this.style.background = '';
+        this.style.color = '';
+      }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
